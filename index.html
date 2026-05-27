@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fondo Solidario Familiar</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="pg-login">
+
+  <!-- Panel izquierdo -->
+  <div class="login-left">
+    <div class="ll-content">
+      <div class="ll-badge"><i class="ti ti-map-pin"></i> Bogotá, Colombia</div>
+      <div class="ll-logo">
+        <div class="ll-logo-hex">FSF</div>
+        <div class="ll-logo-text">
+          <h1>Fondo Solidario<br>Familiar</h1>
+          <p>Junta Directiva · Desde 2022</p>
+        </div>
+      </div>
+      <div class="ll-headline">Unidos construimos<br>un futuro <em>seguro</em></div>
+      <p class="ll-desc">Administra aportes, préstamos y ahorros de tu fondo familiar con transparencia, control y orden. Cada peso cuenta.</p>
+      <div class="ll-pills">
+        <span class="ll-pill"><i class="ti ti-coin"></i> Aportes</span>
+        <span class="ll-pill"><i class="ti ti-building-bank"></i> Préstamos</span>
+        <span class="ll-pill"><i class="ti ti-chart-line"></i> Ahorros</span>
+        <span class="ll-pill"><i class="ti ti-report"></i> Reportes PDF</span>
+        <span class="ll-pill"><i class="ti ti-camera"></i> Evidencias</span>
+        <span class="ll-pill"><i class="ti ti-coffee"></i> Onces</span>
+      </div>
+      <div class="ll-stats">
+        <div><div class="ll-stat-val">4</div><div class="ll-stat-lbl">Miembros activos</div></div>
+        <div><div class="ll-stat-val">3+</div><div class="ll-stat-lbl">Años de historia</div></div>
+        <div><div class="ll-stat-val">100%</div><div class="ll-stat-lbl">Transparencia</div></div>
+        <div><div class="ll-stat-val">∞</div><div class="ll-stat-lbl">Confianza</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel derecho -->
+  <div class="login-right">
+    <div class="login-right-logo">
+      <div class="login-right-logo-hex">FSF</div>
+      <h2>Fondo Solidario Familiar</h2>
+    </div>
+
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="switchTab('login',this)">Iniciar sesión</button>
+      <button class="tab-btn" onclick="switchTab('reg',this)">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="tab-pane active" id="tab-login">
+      <h3>Bienvenido</h3>
+      <p class="tab-sub">Ingresa tus credenciales para continuar</p>
+      <div id="login-err" class="login-err">⚠ Usuario o contraseña incorrectos</div>
+      <div class="fg"><label>Usuario</label><input type="text" id="lu" placeholder="Ingresa tu usuario" autocomplete="username"></div>
+      <div class="fg"><label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" id="lp" autocomplete="current-password" placeholder="Contraseña">
+          <span class="eye" onclick="togglePass()"><i class="ti ti-eye"></i></span>
+        </div>
+      </div>
+      <button class="btn-in" onclick="doLogin()">Ingresar al Sistema →</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="tab-pane" id="tab-reg">
+      <h3>Crear Cuenta</h3>
+      <p class="tab-sub">Solo puedes registrarte como Miembro. Un administrador puede asignarte otro cargo.</p>
+      <div class="fg"><label>Nombre completo</label><input type="text" id="rn" placeholder="Ej: Ana García"></div>
+      <div class="fg"><label>Usuario</label><input type="text" id="ru" placeholder="Ej: ana.garcia"></div>
+      <div class="fg"><label>Contraseña</label><input type="password" id="rp" placeholder="Mínimo 6 caracteres"></div>
+      <div class="fg">
+        <label>Cargo / Rol</label>
+        <select id="rr" disabled style="opacity:.55;cursor:not-allowed">
+          <option>Miembro</option>
+        </select>
+        <div class="login-register-note"><i class="ti ti-info-circle" style="vertical-align:middle;margin-right:.3rem"></i>Solo el cargo <strong>Miembro</strong> está disponible en el registro público. Un administrador puede cambiar tu cargo posteriormente.</div>
+      </div>
+      <button class="btn-in" onclick="doRegister()">Crear Cuenta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="pg-app">
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div style="display:flex;min-height:100vh">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-logo">
+        <div class="sb-logo-hex">FSF</div>
+        <div>
+          <div class="sb-logo-text">Fondo Solidario</div>
+          <div class="sb-logo-sub">Junta Directiva</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-section">Principal</div>
+        <div class="ni active" onclick="go('dashboard',this)"><span class="ni-ic"><i class="ti ti-layout-dashboard"></i></span>Dashboard</div>
+
+        <div class="sb-section">Finanzas</div>
+        <div class="ni" onclick="go('aportes',this)"><span class="ni-ic"><i class="ti ti-coin"></i></span>Aportes Mensuales</div>
+        <div class="ni" onclick="go('onces',this)"><span class="ni-ic"><i class="ti ti-coffee"></i></span>Pago de Onces</div>
+        <div class="ni" onclick="go('prestamos',this)"><span class="ni-ic"><i class="ti ti-building-bank"></i></span>Préstamos</div>
+        <div class="ni" onclick="go('pagos',this)"><span class="ni-ic"><i class="ti ti-receipt"></i></span>Pagos de Cuotas</div>
+        <div class="ni" onclick="go('ahorros',this)"><span class="ni-ic"><i class="ti ti-chart-line"></i></span>Ahorro Consolidado</div>
+        <div class="ni" onclick="go('gastos',this)"><span class="ni-ic"><i class="ti ti-arrow-bar-down"></i></span>Gastos del Fondo</div>
+
+        <div class="sb-section">Administración</div>
+        <div class="ni" id="ni-miembros" onclick="go('miembros',this)"><span class="ni-ic"><i class="ti ti-users"></i></span>Miembros</div>
+        <div class="ni" id="ni-usuarios" onclick="go('usuarios',this)"><span class="ni-ic"><i class="ti ti-settings"></i></span>Usuarios</div>
+        <div class="ni" onclick="go('reportes',this)"><span class="ni-ic"><i class="ti ti-report"></i></span>Reportes</div>
+
+        <div class="sb-section">Comunicación</div>
+        <div class="ni" id="ni-chat" onclick="go('chat',this)"><span class="ni-ic"><i class="ti ti-messages"></i></span>Mensajes <span class="chat-nav-badge" id="chat-nav-unread" style="display:none"></span></div>
+
+        <div class="sb-section">Comunidad</div>
+        <div class="ni" id="ni-momentos" onclick="go('momentos',this)"><span class="ni-ic"><i class="ti ti-photo"></i></span>Momentos & Recuerdos</div>
+        <div class="ni" id="ni-actividades" onclick="go('actividades',this)"><span class="ni-ic"><i class="ti ti-calendar-event"></i></span>Otras Actividades</div>
+
+        <div class="sb-section">Cuenta</div>
+        <div class="ni" id="ni-perfil" onclick="go('perfil',this)"><span class="ni-ic"><i class="ti ti-user-circle"></i></span>Mi Perfil</div>
+      </nav>
+
+      <div class="sb-bottom">
+        <div class="sb-user" onclick="go('perfil',document.getElementById('ni-perfil'))">
+          <div class="sb-av" id="sb-av">AD</div>
+          <div class="sb-uinfo">
+            <b id="sb-nm">Admin</b>
+            <small id="sb-rl">Admin</small>
+          </div>
+          <button class="sb-out-btn" onclick="event.stopPropagation();doLogout()" title="Cerrar sesión"><i class="ti ti-logout"></i></button>
+        </div>
+        <button class="sb-logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i> Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="ti ti-menu-2"></i></button>
+        <div class="tb-title" id="tb-ttl">Dashboard</div>
+        <span class="tb-date" id="tb-date"></span>
+        <div class="tb-actions">
+          <div class="tb-bell-wrap" id="tb-bell-wrap">
+            <button class="tb-icon-btn tb-bell-btn" id="tb-bell-btn" onclick="toggleNotifDropdown()" title="Notificaciones">
+              <i class="ti ti-bell" id="tb-bell-icon"></i>
+              <span class="tb-bell-badge" id="tb-bell-badge" style="display:none">0</span>
+            </button>
+            <!-- Notification dropdown -->
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dd-head">
+                <span>Notificaciones</span>
+                <button class="notif-dd-clear" onclick="clearAllNotifs()">Limpiar</button>
+              </div>
+              <div class="notif-dd-list" id="notif-dd-list">
+                <div class="notif-dd-empty">Sin notificaciones</div>
+              </div>
+            </div>
+          </div>
+          <div class="tb-user-chip" id="tb-user-chip" onclick="toggleUserDropdown()">
+            <div class="tb-av" id="tb-av">AD</div>
+            <span id="tb-nm">Admin</span>
+            <i class="ti ti-chevron-down tb-chevron" id="tb-chevron"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Dropdown -->
+      <div class="user-dropdown" id="user-dropdown">
+        <div class="udd-header">
+          <div class="tb-av udd-av" id="udd-av">AD</div>
+          <div class="udd-info">
+            <div class="udd-name-row">
+              <span class="udd-name" id="udd-name">Admin</span>
+              <span class="udd-verify" id="udd-verify"></span>
+            </div>
+            <span class="udd-rol" id="udd-rol">Admin</span>
+          </div>
+        </div>
+        <div class="udd-sep"></div>
+        <div class="udd-item" onclick="goFromDropdown('perfil')"><i class="ti ti-user-circle"></i> Ver mi perfil</div>
+        <div class="udd-item" id="udd-admin-item" onclick="goFromDropdown('usuarios')" style="display:none"><i class="ti ti-shield-check"></i> Panel de usuarios</div>
+        <div class="udd-sep"></div>
+        <div class="udd-item udd-danger" onclick="doLogout()"><i class="ti ti-logout"></i> Cerrar sesión</div>
+      </div>
+
+      <div class="content">
+
+        <!-- ─── DASHBOARD ─── -->
+        <div class="sec active" id="s-dashboard">
+          <div class="sh">
+            <div><h2>Panel Principal</h2><p>Resumen financiero del Fondo Solidario Familiar</p></div>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div id="dash-host-wrap"></div>
+          <div class="dg2">
+            <div class="card">
+              <div class="ch"><h3>Estado Aportes — Mes Actual</h3></div>
+              <div class="cb" id="dash-aportes-status"></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h3>Préstamos Activos</h3></div>
+              <div class="cb" id="dash-loans"></div>
+            </div>
+          </div>
+          <!-- Charts row -->
+          <div class="dg2" style="margin-top:1rem" id="dash-charts-row">
+            <div class="card">
+              <div class="ch"><h3><i class="ti ti-chart-bar" style="color:var(--blue2);margin-right:.4rem"></i>Aportes por Año</h3></div>
+              <div class="cb" style="height:220px;position:relative"><canvas id="chart-aportes-anio"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h3><i class="ti ti-chart-pie" style="color:var(--green);margin-right:.4rem"></i>Distribución por Miembro</h3></div>
+              <div class="cb" style="height:220px;position:relative"><canvas id="chart-miembros-dist"></canvas></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:1rem">
+            <div class="ch"><h3>Movimientos Recientes</h3></div>
+            <div class="cb" id="dash-movs"></div>
+          </div>
+        </div>
+
+        <!-- ─── APORTES ─── -->
+        <div class="sec" id="s-aportes">
+          <div class="sh">
+            <div><h2>Aportes Mensuales</h2><p>Registro con evidencia de pago</p></div>
+            <button class="btn-p" id="btn-new-aporte" onclick="openM('m-aporte')">+ Registrar Aporte</button>
+          </div>
+          <div class="toolbar">
+            <div class="fil">
+              <label>Año</label>
+              <select id="fil-ap-year" onchange="renderAportes()"></select>
+              <label>Mes</label>
+              <select id="fil-ap-mes" onchange="renderAportes()">
+                <option value="">Todos</option>
+                <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+                <option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option>
+                <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+              </select>
+            </div>
+          </div>
+          <div class="lbl-fecha-registros" id="lbl-fecha-aportes"></div>
+          <div id="tbl-aportes"></div>
+        </div>
+
+        <!-- ─── ONCES ─── -->
+        <div class="sec" id="s-onces">
+          <div class="sh">
+            <div><h2>Pago de Onces</h2><p>Control mensual de pagos — el anfitrión rota cada mes</p></div>
+            <button class="btn-p" id="btn-new-once" onclick="openM('m-once')">+ Registrar Onces</button>
+          </div>
+          <div class="toolbar">
+            <div class="fil">
+              <label>Año</label>
+              <select id="fil-oc-year" onchange="renderOnces()"></select>
+              <label>Mes</label>
+              <select id="fil-oc-mes" onchange="renderOnces()">
+                <option value="">Todos</option>
+                <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+                <option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option>
+                <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+              </select>
+            </div>
+          </div>
+          <div class="lbl-fecha-registros" id="lbl-fecha-onces"></div>
+          <div id="tbl-onces"></div>
+        </div>
+
+        <!-- ─── PRÉSTAMOS ─── -->
+        <div class="sec" id="s-prestamos">
+          <div class="sh">
+            <div><h2>Préstamos</h2><p>Créditos otorgados con seguimiento de cuotas</p></div>
+            <button class="btn-p" id="btn-new-prest" onclick="openM('m-prest')">+ Nuevo Préstamo</button>
+          </div>
+          <div class="toolbar">
+            <div class="fil">
+              <label>Estado</label>
+              <select id="fil-pr-estado" onchange="renderPrestamos()">
+                <option value="">Todos</option><option value="activo">Activos</option><option value="pagado">Pagados</option>
+              </select>
+              <label>Miembro</label>
+              <select id="fil-pr-miembro" onchange="renderPrestamos()"><option value="">Todos</option></select>
+            </div>
+          </div>
+          <div class="lbl-fecha-registros" id="lbl-fecha-prestamos"></div>
+          <div id="tbl-prestamos"></div>
+        </div>
+
+        <!-- ─── PAGOS ─── -->
+        <div class="sec" id="s-pagos">
+          <div class="sh">
+            <div><h2>Pagos de Cuotas</h2><p>Abonos a capital e intereses con comprobante</p></div>
+            <button class="btn-p" id="btn-new-pago" onclick="openM('m-pago')">+ Registrar Pago</button>
+          </div>
+          <div class="toolbar">
+            <div class="fil">
+              <label>Préstamo</label>
+              <select id="fil-pg-prest" onchange="renderPagos()"><option value="">Todos</option></select>
+            </div>
+          </div>
+          <div class="lbl-fecha-registros" id="lbl-fecha-pagos"></div>
+          <div id="tbl-pagos"></div>
+        </div>
+
+        <!-- ─── AHORROS ─── -->
+        <div class="sec" id="s-ahorros">
+          <div class="sh"><div><h2>Ahorro Consolidado</h2><p>Proyección acumulada histórica por miembro y año</p></div></div>
+          <div class="stats-grid" id="ah-stats"></div>
+          <div class="card" style="margin-top:.8rem">
+            <div class="ch"><h3>Tabla Consolidada por Miembro y Año</h3></div>
+            <div class="cb" id="tbl-ahorros" style="overflow-x:auto;padding:.8rem"></div>
+          </div>
+        </div>
+
+        <!-- ─── GASTOS DEL FONDO ─── -->
+        <div class="sec" id="s-gastos">
+          <div class="sh">
+            <div><h2>Gastos del Fondo</h2><p>Egresos del fondo solidario: admin, celebraciones, dominio y otros aprobados por la Junta</p></div>
+            <button class="btn-p" id="btn-new-gasto" onclick="openM('m-gasto')">+ Registrar Gasto</button>
+          </div>
+          <div class="stats-grid" id="gastos-stats-grid"></div>
+          <div id="gastos-corte-lbl" style="margin:.5rem 0 .3rem;font-size:.78rem;color:var(--muted)"></div>
+          <div class="toolbar">
+            <div class="fil">
+              <label>Año</label>
+              <select id="fil-gs-year" onchange="renderGastos()"></select>
+              <label>Categoría</label>
+              <select id="fil-gs-cat" onchange="renderGastos()">
+                <option value="">Todas</option>
+                <option value="admin">🗂 Administrativo</option>
+                <option value="cumpleanos">🎂 Cumpleaños</option>
+                <option value="dominio">🌐 Dominio/Sistema</option>
+                <option value="reunion">🤝 Reunión</option>
+                <option value="otro">📋 Otro</option>
+              </select>
+            </div>
+          </div>
+          <div id="tbl-gastos"></div>
+        </div>
+
+        <!-- ─── MIEMBROS ─── -->
+        <div class="sec" id="s-miembros">
+          <div class="sh"><div><h2>Miembros</h2><p>Junta Directiva del Fondo Solidario Familiar</p></div></div>
+          <div class="mem-grid" id="mem-grid"></div>
+        </div>
+
+        <!-- ─── USUARIOS ─── -->
+        <div class="sec" id="s-usuarios">
+          <div class="sh">
+            <div><h2>Gestión de Usuarios</h2><p>Administra acceso, roles y estado</p></div>
+            <button class="btn-p" id="btn-new-usr" onclick="openM('m-newusr')">+ Nuevo Usuario</button>
+          </div>
+          <div class="usr-grid" id="usr-grid"></div>
+        </div>
+
+        <!-- ─── PERFIL ─── -->
+        <div class="sec" id="s-perfil">
+          <div class="sh"><div><h2>Mi Perfil</h2><p>Gestiona tu información personal y foto</p></div></div>
+          <div class="perfil-grid">
+            <div class="perfil-card">
+              <div class="perfil-card-banner"></div>
+              <div class="perfil-card-body">
+                <div class="perfil-av-wrap">
+                  <div class="perfil-av" id="perfil-av-big">AD</div>
+                  <label class="perfil-av-btn" title="Cambiar foto">
+                    <i class="ti ti-camera"></i><input type="file" accept="image/*" onchange="uploadFoto(event)" style="display:none">
+                  </label>
+                </div>
+                <div class="perfil-name" id="pn-name">Administrador</div>
+                <div class="perfil-rol" id="pn-rol">Admin</div>
+                <div class="perfil-user">@<span id="pn-user">admin</span></div>
+                <div class="perfil-resumen" id="perfil-resumen"></div>
+                <button class="btn-s" style="width:100%;margin-top:1.2rem" onclick="doLogout()"><i class="ti ti-logout"></i> Cerrar Sesión</button>
+              </div>
+            </div>
+            <div class="perfil-form">
+              <h3><i class="ti ti-edit"></i> Editar Información</h3>
+              <div class="fr">
+                <div class="fg"><label>Nombre completo</label><input id="pf-name" type="text"></div>
+                <div class="fg"><label>Usuario</label><input id="pf-user" type="text" readonly style="opacity:.55"></div>
+              </div>
+              <div class="fr">
+                <div class="fg"><label>Nueva contraseña</label><input type="password" id="pf-pass" placeholder="Dejar vacío para no cambiar"></div>
+                <div class="fg" id="pf-rol-wrap">
+                  <label>Cargo / Rol</label>
+                  <select id="pf-rol">
+                    <option>Admin</option><option>Presidenta</option><option>Tesorera</option>
+                    <option>Secretaria</option><option>Fiscal</option><option>Miembro</option><option>Observador</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label><i class="ti ti-camera" style="vertical-align:middle;margin-right:.3rem"></i>Foto de perfil</label>
+                <label class="upload-zone">
+                  <div style="font-size:1.5rem"><i class="ti ti-camera-plus" style="font-size:1.8rem;color:var(--muted)"></i></div>
+                  <p>Haz clic para seleccionar tu foto<br><b>JPG, PNG o WEBP — máx. 5MB</b></p>
+                  <input type="file" accept="image/*" onchange="uploadFoto(event)" style="display:none">
+                </label>
+              </div>
+              <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.8rem">
+                <button class="btn-p" onclick="guardarPerfil()">Guardar Cambios</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── CHAT ─── -->
+        <div class="sec" id="s-chat">
+          <div class="sh"><div><h2>Mensajes</h2><p>Comunicación privada entre miembros — PQR, consultas y respuestas</p></div></div>
+          <div class="chat-layout">
+
+            <!-- Lista de conversaciones -->
+            <div class="chat-sidebar" id="chat-sidebar">
+              <div class="chat-sidebar-head">
+                <div class="chat-search-wrap">
+                  <i class="ti ti-search chat-search-ic"></i>
+                  <input class="chat-search" id="chat-search" placeholder="Buscar conversación..." oninput="filterChatList()">
+                </div>
+                <button class="chat-new-btn" onclick="openNewChat()" title="Nueva conversación"><i class="ti ti-edit"></i></button>
+              </div>
+              <div class="chat-list" id="chat-list"></div>
+            </div>
+
+            <!-- Panel de conversación activa -->
+            <div class="chat-panel" id="chat-panel">
+              <div class="chat-empty-screen" id="chat-empty-screen">
+                <div class="chat-empty-ic"><i class="ti ti-messages"></i></div>
+                <div class="chat-empty-title">Selecciona una conversación</div>
+                <div class="chat-empty-sub">O inicia una nueva para comunicarte con un miembro</div>
+                <button class="btn-p" onclick="openNewChat()"><i class="ti ti-edit"></i> Nueva conversación</button>
+              </div>
+
+              <!-- Header de chat activo -->
+              <div class="chat-header" id="chat-header" style="display:none">
+                <button class="chat-back-btn" onclick="closeChatPanel()"><i class="ti ti-arrow-left"></i></button>
+                <div class="chat-header-av" id="chat-header-av"></div>
+                <div class="chat-header-info">
+                  <div class="chat-header-name" id="chat-header-name"></div>
+                  <div class="chat-header-rol" id="chat-header-rol"></div>
+                </div>
+                <div class="chat-header-topic" id="chat-header-topic"></div>
+              </div>
+
+              <!-- Mensajes -->
+              <div class="chat-messages" id="chat-messages" style="display:none"></div>
+
+              <!-- Emoji picker -->
+              <div class="chat-emoji-picker" id="chat-emoji-picker" style="display:none">
+                <div class="chat-emoji-grid" id="chat-emoji-grid"></div>
+              </div>
+
+              <!-- Barra de entrada -->
+              <div class="chat-input-bar" id="chat-input-bar" style="display:none">
+                <!-- Preview adjunto -->
+                <div class="chat-attach-preview" id="chat-attach-preview" style="display:none"></div>
+                <!-- Preview nota de voz -->
+                <div class="chat-voice-preview" id="chat-voice-preview" style="display:none">
+                  <div class="chat-voice-wave"><i class="ti ti-microphone"></i> Nota de voz grabada</div>
+                  <span class="voice-preview-dur" id="voice-preview-dur">0:00</span>
+                  <button class="chat-voice-play" id="chat-voice-play-btn" onclick="playVoicePreview()"><i class="ti ti-player-play"></i></button>
+                  <button class="chat-voice-del" onclick="discardVoice()"><i class="ti ti-x"></i></button>
+                </div>
+                <div class="chat-input-row">
+                  <button class="chat-ic-btn" onclick="toggleEmojiPicker()" title="Emojis"><i class="ti ti-mood-smile"></i></button>
+                  <button class="chat-ic-btn" onclick="document.getElementById('chat-file-input').click()" title="Adjuntar archivo / imagen / video"><i class="ti ti-paperclip"></i></button>
+                  <input type="file" id="chat-file-input" accept="image/*,video/*,.pdf,.doc,.docx,.xlsx,.xls" style="display:none" onchange="attachFile(event)">
+                  <button class="chat-ic-btn chat-voice-btn" id="chat-voice-btn" onmousedown="startVoice()" onmouseup="stopVoice()" ontouchstart="startVoice()" ontouchend="stopVoice()" title="Mantén presionado para grabar nota de voz"><i class="ti ti-microphone"></i></button>
+                  <textarea class="chat-textarea" id="chat-textarea" placeholder="Escribe un mensaje..." rows="1" oninput="autoResizeTextarea(this)" onkeydown="chatKeyDown(event)"></textarea>
+                  <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()"><i class="ti ti-send"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ─── MOMENTOS ─── -->
+        <div class="sec" id="s-momentos">
+          <div class="sh">
+            <div><h2><i class="ti ti-photo-heart" style="font-size:1.4rem;vertical-align:middle;margin-right:.4rem;color:var(--red)"></i>Momentos &amp; Recuerdos</h2><p>Comparte fotos y videos de los momentos especiales del fondo</p></div>
+          </div>
+          <!-- Caja para publicar -->
+          <div style="max-width:640px;margin:0 auto">
+          <div class="momento-composer">
+            <div class="momento-composer-av" id="momento-comp-av" style="background:#0F1F3D">MP</div>
+            <div class="momento-composer-body">
+              <textarea id="momento-texto" placeholder="¿Qué quieres compartir? Escribe un recuerdo..." rows="2" style="width:100%;resize:vertical;border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem;font-family:inherit;font-size:.88rem;background:var(--bg);color:var(--text)"></textarea>
+              <div id="momento-file-preview" style="display:none;margin-top:.5rem"></div>
+              <div style="display:flex;align-items:center;gap:.6rem;margin-top:.6rem;flex-wrap:wrap">
+                <label class="btn-s" style="cursor:pointer;display:inline-flex;align-items:center;gap:.3rem">
+                  <i class="ti ti-photo"></i> Foto/Video
+                  <input type="file" accept="image/*,video/*" style="display:none" onchange="previewMomentoFile(event)">
+                </label>
+                <button class="btn-p" onclick="publicarMomento()"><i class="ti ti-send"></i> Publicar Recuerdo</button>
+              </div>
+            </div>
+          </div>
+          </div>
+          <!-- Feed -->
+          <div id="momentos-feed" style="margin-top:1rem;max-width:640px;margin-left:auto;margin-right:auto"></div>
+        </div>
+
+        <!-- ─── ACTIVIDADES ─── -->
+        <div class="sec" id="s-actividades">
+          <div class="sh">
+            <div><h2>🎯 Otras Actividades</h2><p>Registra rifas, eventos y actividades especiales del fondo</p></div>
+            <button class="btn-p" onclick="openNewActividad()">+ Nueva Actividad</button>
+          </div>
+          <div id="act-lista"></div>
+        </div>
+
+        <!-- ─── REPORTES ─── -->
+        <div class="sec" id="s-reportes">
+          <div class="sh"><div><h2>Reportes</h2><p>Informes financieros organizados por sección — imprime o guarda como PDF</p></div></div>
+          <div class="rep-grid">
+            <div class="rep-card" onclick="genReport('aportes')">
+              <div class="rep-ic"><i class="ti ti-coin"></i></div><h3>Aportes Mensuales</h3>
+              <p>Historial completo por miembro, mes y año</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+            <div class="rep-card" onclick="genReport('onces')">
+              <div class="rep-ic"><i class="ti ti-coffee"></i></div><h3>Pagos de Onces</h3>
+              <p>Historial de pagos y rotación de anfitrión</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+            <div class="rep-card" onclick="genReport('prestamos')">
+              <div class="rep-ic"><i class="ti ti-building-bank"></i></div><h3>Préstamos</h3>
+              <p>Estado, saldos, intereses y progreso</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+            <div class="rep-card" onclick="genReport('pagos')">
+              <div class="rep-ic"><i class="ti ti-receipt"></i></div><h3>Pagos de Cuotas</h3>
+              <p>Capital, intereses y totales por préstamo</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+            <div class="rep-card" onclick="genReport('ahorros')">
+              <div class="rep-ic"><i class="ti ti-chart-line"></i></div><h3>Ahorro Consolidado</h3>
+              <p>Tabla acumulada año por año por miembro</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+            <div class="rep-card" onclick="genReport('financiero')">
+              <div class="rep-ic"><i class="ti ti-report-analytics"></i></div><h3>Informe Financiero</h3>
+              <p>Ingresos, egresos, préstamos y saldo</p>
+              <span class="btn-rep"><i class="ti ti-printer"></i> Generar PDF</span>
+            </div>
+          </div>
+          <div id="rep-out"></div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+
+  </div>
+</div><!-- /pg-app -->
+
+<!-- ═══════════════ MODALES ═══════════════ -->
+
+<!-- Aporte -->
+<div class="modal-wrap" id="m-aporte" onclick="closeOut(event,'m-aporte')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-coin"></i> Registrar Aporte Mensual</h3><button class="btn-cl" onclick="closeM('m-aporte')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fr">
+        <div class="fg"><label>Miembro</label><select id="ap-mid"></select></div>
+        <div class="fg"><label>Mes</label>
+          <select id="ap-mes"><option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option><option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option><option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option></select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Año</label><input type="number" id="ap-year" value="2025" min="2020" max="2035"></div>
+        <div class="fg"><label>Valor ($)</label><input type="number" id="ap-valor" placeholder="50000" min="0"></div>
+      </div>
+      <div class="fg"><label><i class="ti ti-camera" style="vertical-align:middle;margin-right:.3rem"></i>Evidencia de pago (foto/recibo)</label>
+        <label class="upload-zone" onclick="document.getElementById('ap-file').click()">
+          <div style="font-size:1.4rem" id="ap-upload-ico"><i class="ti ti-camera-plus" style="font-size:1.5rem;color:var(--muted)"></i></div>
+          <p id="ap-upload-txt">Sube foto del recibo o comprobante<br><b>JPG, PNG o PDF</b></p>
+          <input type="file" accept="image/*,.pdf" id="ap-file" onchange="previewUpload(event,'ap-upload-ico','ap-upload-txt','ap-preview')" style="display:none">
+        </label>
+        <img id="ap-preview" style="display:none;width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-top:.5rem">
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="ap-obs" placeholder="Opcional"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-aporte')">Cancelar</button>
+      <button class="btn-p" onclick="saveAporte()">Guardar Aporte</button>
+    </div>
+  </div>
+</div>
+
+<!-- Onces -->
+<div class="modal-wrap" id="m-once" onclick="closeOut(event,'m-once')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-coffee"></i> Registrar Pago de Onces</h3><button class="btn-cl" onclick="closeM('m-once')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fr">
+        <div class="fg"><label>Miembro</label><select id="oc-mid"></select></div>
+        <div class="fg"><label>Mes</label>
+          <select id="oc-mes"><option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option><option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option><option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option></select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Año</label><input type="number" id="oc-year" value="2025"></div>
+        <div class="fg"><label>Valor ($)</label><input type="number" id="oc-valor" placeholder="10000" min="0"></div>
+      </div>
+      <div class="fg"><label><i class="ti ti-camera" style="vertical-align:middle;margin-right:.3rem"></i>Evidencia de pago</label>
+        <label class="upload-zone" onclick="document.getElementById('oc-file').click()">
+          <div style="font-size:1.4rem" id="oc-upload-ico"><i class="ti ti-camera-plus" style="font-size:1.5rem;color:var(--muted)"></i></div>
+          <p id="oc-upload-txt">Sube foto del comprobante<br><b>JPG, PNG</b></p>
+          <input type="file" accept="image/*" id="oc-file" onchange="previewUpload(event,'oc-upload-ico','oc-upload-txt','oc-preview')" style="display:none">
+        </label>
+        <img id="oc-preview" style="display:none;width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-top:.5rem">
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="oc-obs" placeholder="Opcional"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-once')">Cancelar</button>
+      <button class="btn-p" onclick="saveOnce()">Guardar Pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- Préstamo -->
+<div class="modal-wrap" id="m-prest" onclick="closeOut(event,'m-prest')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-building-bank"></i> Registrar Nuevo Préstamo</h3><button class="btn-cl" onclick="closeM('m-prest')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fr">
+        <div class="fg"><label>Miembro Beneficiario</label><select id="pr-mid"></select></div>
+        <div class="fg"><label>Fecha del Préstamo</label><input type="date" id="pr-fecha"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Monto ($)</label><input type="number" id="pr-monto" placeholder="500000" min="0"></div>
+        <div class="fg"><label>Tasa Mensual (%)</label><input type="number" id="pr-tasa" placeholder="2" value="2" step="0.5"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Nº de Cuotas</label><input type="number" id="pr-cuotas" placeholder="12" min="1"></div>
+        <div class="fg"><label>Estado</label>
+          <select id="pr-estado"><option value="activo">Activo</option><option value="pagado">Pagado</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Destino / Observación</label><input type="text" id="pr-obs" placeholder="Ej: Educación, gastos médicos..."></div>
+      <div class="fg"><label><i class="ti ti-paperclip" style="vertical-align:middle;margin-right:.3rem"></i>Documento / Pagaré</label>
+        <label class="upload-zone" onclick="document.getElementById('pr-file').click()">
+          <div style="font-size:1.4rem" id="pr-upload-ico"><i class="ti ti-file-upload" style="font-size:1.5rem;color:var(--muted)"></i></div>
+          <p id="pr-upload-txt">Adjunta documento o pagaré<br><b>JPG, PNG o PDF</b></p>
+          <input type="file" accept="image/*,.pdf" id="pr-file" onchange="previewUpload(event,'pr-upload-ico','pr-upload-txt','pr-preview')" style="display:none">
+        </label>
+        <img id="pr-preview" style="display:none;width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-top:.5rem">
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-prest')">Cancelar</button>
+      <button class="btn-p" onclick="savePrestamo()">Registrar Préstamo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pago cuota -->
+<div class="modal-wrap" id="m-pago" onclick="closeOut(event,'m-pago')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-receipt"></i> Registrar Pago de Cuota</h3><button class="btn-cl" onclick="closeM('m-pago')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fr">
+        <div class="fg"><label>Préstamo</label><select id="pg-prest" onchange="updPagoInfo()"></select></div>
+        <div class="fg"><label>Fecha de Pago</label><input type="date" id="pg-fecha"></div>
+      </div>
+      <div id="pg-info" class="info-box" style="display:none"></div>
+      <div class="fr">
+        <div class="fg"><label>Abono Capital ($)</label><input type="number" id="pg-cap" placeholder="0" min="0" oninput="updTot()"></div>
+        <div class="fg"><label>Intereses ($)</label><input type="number" id="pg-int" placeholder="0" min="0" oninput="updTot()"></div>
+      </div>
+      <div class="fg"><label>Total Pago ($)</label><input type="number" id="pg-tot" readonly style="background:var(--bg);opacity:.8"></div>
+      <div class="fg"><label><i class="ti ti-camera" style="vertical-align:middle;margin-right:.3rem"></i>Comprobante de pago</label>
+        <label class="upload-zone" onclick="document.getElementById('pg-file').click()">
+          <div style="font-size:1.4rem" id="pg-upload-ico"><i class="ti ti-camera-plus" style="font-size:1.5rem;color:var(--muted)"></i></div>
+          <p id="pg-upload-txt">Sube foto o PDF del comprobante</p>
+          <input type="file" accept="image/*,.pdf" id="pg-file" onchange="previewUpload(event,'pg-upload-ico','pg-upload-txt','pg-preview')" style="display:none">
+        </label>
+        <img id="pg-preview" style="display:none;width:100%;max-height:100px;object-fit:cover;border-radius:8px;margin-top:.5rem">
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="pg-obs" placeholder="Ej: Cuota 5"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-pago')">Cancelar</button>
+      <button class="btn-p" onclick="savePago()">Registrar Pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nuevo usuario (solo admin) -->
+<div class="modal-wrap" id="m-newusr" onclick="closeOut(event,'m-newusr')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-user-plus"></i> Registrar Nuevo Usuario</h3><button class="btn-cl" onclick="closeM('m-newusr')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fr">
+        <div class="fg"><label>Nombre completo</label><input id="nu-name" type="text" placeholder="Ej: Ana García"></div>
+        <div class="fg"><label>Usuario</label><input id="nu-user" type="text" placeholder="Ej: ana.garcia"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Contraseña</label><input id="nu-pass" type="password" placeholder="Mín. 6 caracteres"></div>
+        <div class="fg"><label>Confirmar contraseña</label><input id="nu-pass2" type="password" placeholder="Repetir"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Cargo / Rol</label>
+          <select id="nu-rol">
+            <option>Miembro</option><option>Observador</option><option>Asesor</option>
+            <option>Secretaria</option><option>Tesorera</option><option>Fiscal</option>
+            <option>Presidenta</option><option>Admin</option>
+          </select>
+        </div>
+        <div class="fg"><label>Estado inicial</label>
+          <select id="nu-estado"><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Color de avatar</label>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem" id="color-opts">
+          <div onclick="selColor(this,'#0F1F3D')" class="color-opt" style="background:#0F1F3D"></div>
+          <div onclick="selColor(this,'#DC2626')" class="color-opt" style="background:#DC2626"></div>
+          <div onclick="selColor(this,'#2563EB')" class="color-opt" style="background:#2563EB"></div>
+          <div onclick="selColor(this,'#059669')" class="color-opt" style="background:#059669"></div>
+          <div onclick="selColor(this,'#D97706')" class="color-opt" style="background:#D97706"></div>
+          <div onclick="selColor(this,'#7C3AED')" class="color-opt" style="background:#7C3AED"></div>
+          <div onclick="selColor(this,'#DB2777')" class="color-opt" style="background:#DB2777"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-newusr')">Cancelar</button>
+      <button class="btn-p" onclick="addUser()">Crear Usuario</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar usuario -->
+<div class="modal-wrap" id="m-editusr" onclick="closeOut(event,'m-editusr')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-edit"></i> Editar Usuario</h3><button class="btn-cl" onclick="closeM('m-editusr')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="eu-idx">
+      <div class="fr">
+        <div class="fg"><label>Nombre completo</label><input id="eu-name" type="text"></div>
+        <div class="fg" id="eu-rol-wrap">
+          <label>Cargo / Rol</label>
+          <select id="eu-rol">
+            <option>Miembro</option><option>Observador</option><option>Asesor</option>
+            <option>Secretaria</option><option>Tesorera</option><option>Fiscal</option>
+            <option>Presidenta</option><option>Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg">
+          <label>Estado</label>
+          <select id="eu-estado" onchange="toggleInactivoNote()">
+            <option value="activo">✅ Activo</option>
+            <option value="inactivo">🔴 Inactivo (se retira del fondo)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Nueva contraseña</label><input id="eu-pass" type="password" placeholder="Dejar vacío para no cambiar"></div>
+      </div>
+      <div id="eu-inactivo-note" style="display:none;background:#FEF3C7;border:1px solid #FDE68A;border-radius:var(--r);padding:.75rem 1rem;font-size:.82rem;color:var(--amber);margin-top:.3rem">
+        <i class="ti ti-alert-triangle" style="vertical-align:middle;margin-right:.3rem"></i>Al marcar como <strong>Inactivo</strong>, este usuario no podrá iniciar sesión. Sus registros históricos (aportes, pagos, préstamos) se conservarán intactos.
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-editusr')">Cancelar</button>
+      <button class="btn-p" onclick="saveEditUser()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visor evidencia -->
+<div class="modal-wrap" id="m-ev" onclick="closeOut(event,'m-ev')">
+  <div class="modal" style="max-width:600px">
+    <div class="mh"><h3 id="ev-ttl"><i class="ti ti-photo"></i> Evidencia de Pago</h3><button class="btn-cl" onclick="closeM('m-ev')"><i class="ti ti-x"></i></button></div>
+    <div class="mc" style="text-align:center;padding:1.2rem">
+      <div id="ev-content" style="min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;background:var(--bg);border-radius:var(--r);padding:1rem"></div>
+      <div style="background:var(--green-bg);border-radius:var(--r);padding:.55rem;margin-top:.8rem;font-size:.8rem;color:var(--green);font-weight:600">✓ Evidencia registrada correctamente en el sistema</div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" id="ev-download-btn" style="display:none" onclick="descargarFoto()">⬇ Descargar</button>
+      <button class="btn-p" onclick="closeM('m-ev')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nueva conversación -->
+<div class="modal-wrap" id="m-newchat" onclick="closeOut(event,'m-newchat')">
+  <div class="modal" style="max-width:440px">
+    <div class="mh"><h3><i class="ti ti-messages"></i> Nueva Conversación</h3><button class="btn-cl" onclick="closeM('m-newchat')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <div class="fg"><label>Enviar mensaje a</label>
+        <div id="newchat-user-list" class="newchat-user-list"></div>
+      </div>
+      <div class="fg"><label>Asunto / Tipo</label>
+        <select id="newchat-tipo">
+          <option value="consulta">💬 Consulta general</option>
+          <option value="pqr">📋 PQR — Petición, Queja o Reclamo</option>
+          <option value="respuesta">↩ Respuesta a solicitud</option>
+          <option value="notificacion">🔔 Notificación / Aviso</option>
+          <option value="otro">📌 Otro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensaje inicial</label>
+        <textarea id="newchat-msg" rows="3" placeholder="Escribe tu mensaje..." style="resize:vertical"></textarea>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-newchat')">Cancelar</button>
+      <button class="btn-p" onclick="createNewChat()"><i class="ti ti-send"></i> Iniciar conversación</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Editar Aporte -->
+<div class="modal-wrap" id="m-edit-aporte" onclick="closeOut(event,'m-edit-aporte')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-edit"></i> Editar Aporte</h3><button class="btn-cl" onclick="closeM('m-edit-aporte')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="eap-id">
+      <div class="fr">
+        <div class="fg"><label>Miembro</label><select id="eap-mid"></select></div>
+        <div class="fg"><label>Mes</label>
+          <select id="eap-mes"><option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option><option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option><option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option></select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Año</label><input type="number" id="eap-year" min="2020" max="2035"></div>
+        <div class="fg"><label>Valor ($)</label><input type="number" id="eap-valor" min="0"></div>
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="eap-obs"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-edit-aporte')">Cancelar</button>
+      <button class="btn-p" onclick="saveEditAporte()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Once -->
+<div class="modal-wrap" id="m-edit-once" onclick="closeOut(event,'m-edit-once')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-edit"></i> Editar Pago de Onces</h3><button class="btn-cl" onclick="closeM('m-edit-once')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="eoc-id">
+      <div class="fr">
+        <div class="fg"><label>Miembro</label><select id="eoc-mid"></select></div>
+        <div class="fg"><label>Mes</label>
+          <select id="eoc-mes"><option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option><option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option><option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option></select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Año</label><input type="number" id="eoc-year" min="2020" max="2035"></div>
+        <div class="fg"><label>Valor ($)</label><input type="number" id="eoc-valor" min="0"></div>
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="eoc-obs"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-edit-once')">Cancelar</button>
+      <button class="btn-p" onclick="saveEditOnce()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Préstamo -->
+<div class="modal-wrap" id="m-edit-prest" onclick="closeOut(event,'m-edit-prest')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-edit"></i> Editar Préstamo</h3><button class="btn-cl" onclick="closeM('m-edit-prest')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="epr-id">
+      <div class="fr">
+        <div class="fg"><label>Miembro Beneficiario</label><select id="epr-mid"></select></div>
+        <div class="fg"><label>Fecha</label><input type="date" id="epr-fecha"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Monto ($)</label><input type="number" id="epr-monto" min="0"></div>
+        <div class="fg"><label>Tasa Mensual (%)</label><input type="number" id="epr-tasa" step="0.5" min="0"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Nº de Cuotas</label><input type="number" id="epr-cuotas" min="1"></div>
+        <div class="fg"><label>Estado</label>
+          <select id="epr-estado"><option value="activo">Activo</option><option value="pagado">Pagado</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>Observación</label><input type="text" id="epr-obs"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-edit-prest')">Cancelar</button>
+      <button class="btn-p" onclick="saveEditPrestamo()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Pago de Cuota -->
+<div class="modal-wrap" id="m-edit-pago" onclick="closeOut(event,'m-edit-pago')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-edit"></i> Editar Pago de Cuota</h3><button class="btn-cl" onclick="closeM('m-edit-pago')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="epg-id">
+      <div class="fr">
+        <div class="fg"><label>Préstamo</label><select id="epg-prest"></select></div>
+        <div class="fg"><label>Fecha</label><input type="date" id="epg-fecha"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Capital ($)</label><input type="number" id="epg-cap" min="0" oninput="updEditPagoTot()"></div>
+        <div class="fg"><label>Intereses ($)</label><input type="number" id="epg-int" min="0" oninput="updEditPagoTot()"></div>
+      </div>
+      <div class="fg"><label>Total ($)</label><input type="number" id="epg-tot" readonly style="opacity:.8;background:var(--bg)"></div>
+      <div class="fg"><label>Observación</label><input type="text" id="epg-obs"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-edit-pago')">Cancelar</button>
+      <button class="btn-p" onclick="saveEditPago()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nueva/Editar Actividad -->
+<div class="modal-wrap" id="m-actividad" onclick="closeOut(event,'m-actividad')">
+  <div class="modal">
+    <div class="mh"><h3 id="m-act-title"><i class="ti ti-calendar-event"></i> Nueva Actividad</h3><button class="btn-cl" onclick="closeM('m-actividad')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="act-edit-id">
+      <div class="fr">
+        <div class="fg"><label>Nombre de la actividad</label><input id="act-nombre" type="text" placeholder="Ej: Rifa de navidad, Paseo anual..."></div>
+        <div class="fg"><label>Tipo</label>
+          <select id="act-tipo">
+            <option value="general">General</option>
+            <option value="rifa">Rifa</option>
+            <option value="paseo">Paseo / Salida</option>
+            <option value="celebracion">Celebración</option>
+            <option value="reunion">Reunión especial</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Fecha</label><input type="date" id="act-fecha"></div>
+        <div class="fg"><label>Responsable</label><select id="act-resp"><option value="">Sin asignar</option></select></div>
+      </div>
+      <div class="fg"><label>Descripción / Detalles</label><textarea id="act-desc" rows="3" placeholder="Describe la actividad, valor, participantes, etc." style="width:100%;resize:vertical;border:1px solid var(--border2);border-radius:8px;padding:.6rem;font-family:inherit;font-size:.88rem;background:var(--bg);color:var(--text)"></textarea></div>
+      <div class="fg"><label>Estado</label>
+        <select id="act-estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="en-curso">En curso</option>
+          <option value="completada">Completada</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-actividad')">Cancelar</button>
+      <button class="btn-p" onclick="saveActividad()">Guardar Actividad</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Gasto del Fondo -->
+<div class="modal-wrap" id="m-gasto" onclick="closeOut(event,'m-gasto')">
+  <div class="modal">
+    <div class="mh"><h3><i class="ti ti-arrow-bar-down"></i> Registrar Gasto del Fondo</h3><button class="btn-cl" onclick="closeM('m-gasto')"><i class="ti ti-x"></i></button></div>
+    <div class="mc">
+      <input type="hidden" id="gs-edit-id">
+      <div class="fr">
+        <div class="fg"><label>Descripción</label><input type="text" id="gs-desc" placeholder="Ej: Dominio anual, torta cumpleaños Martha..."></div>
+        <div class="fg"><label>Categoría</label>
+          <select id="gs-cat">
+            <option value="admin">Administrativo</option>
+            <option value="cumpleanos">Cumpleaños</option>
+            <option value="dominio">Dominio/Sistema</option>
+            <option value="reunion">Reunión</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Valor ($)</label><input type="number" id="gs-valor" min="0" placeholder="0"></div>
+        <div class="fg"><label>Fecha</label><input type="date" id="gs-fecha"></div>
+      </div>
+      <div class="fg"><label>Aprobado por</label><select id="gs-aprobador"><option value="">Sin especificar</option></select></div>
+      <div class="fg"><label>Observación adicional</label><input type="text" id="gs-obs" placeholder="Opcional"></div>
+      <div class="fg"><label><i class="ti ti-camera" style="vertical-align:middle;margin-right:.3rem"></i>Comprobante / Soporte</label>
+        <label class="upload-zone" onclick="document.getElementById('gs-file').click()">
+          <div style="font-size:1.4rem" id="gs-upload-ico"><i class="ti ti-camera-plus" style="font-size:1.5rem;color:var(--muted)"></i></div>
+          <p id="gs-upload-txt">Sube foto del recibo o comprobante<br><b>JPG, PNG o PDF</b></p>
+          <input type="file" accept="image/*,.pdf" id="gs-file" onchange="previewUpload(event,'gs-upload-ico','gs-upload-txt','gs-preview')" style="display:none">
+        </label>
+        <img id="gs-preview" style="display:none;width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-top:.5rem">
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-s" onclick="closeM('m-gasto')">Cancelar</button>
+      <button class="btn-p" onclick="saveGasto()">Registrar Gasto</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
